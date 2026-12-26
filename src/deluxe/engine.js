@@ -5,9 +5,14 @@ var CSS =
   '.pants-host{position:relative;aspect-ratio:1/1}' +
   '.pl{position:absolute;inset:0;pointer-events:none}' +
   '.pl img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}' +
-  '.pants-full .pc{visibility:hidden}';
+  '.pants-full .pc{visibility:hidden}' +
+  '.pl .fx{position:absolute;inset:0}';
 
-var ORDER = ['cushion','door','rl','rr','body','fl','fr','tail','head','face','eyeL','eyeR','lids','earL','earR','full'];
+var START_X = -510, PAW_X = -310, DOOR_CLIP = 60, CANVAS = 650;
+var WALK_MS = 3200, WALK_FRAME_MS = 60;
+var SETS = { walk: 'Walk/Loop', stop: 'Transition/Stop', sit: 'Transition/Sit', lay: 'Transition/Lay_Down' };
+
+var ORDER = ['cushion','press','door','rl','rr','body','fl','fr','tail','head','face','eyeL','eyeR','lids','earL','earR','full'];
 var CHILL = ['rl','rr','body','fl','fr','tail','head','face','eyeL','eyeR','lids','earL','earR'];
 var EYE = ['iris','pupil','shine','lash'];
 
@@ -79,6 +84,7 @@ return function (host, M, U) {
   function build() {
     var P = {
       cushion: M['Accessories/Cushion_Appear'],
+      press:   M['Accessories/Cushion_Depress'],
       door:    M['Accessories/Doorway'],
       rl:      [find('Chill', 'Rear_Left')],
       rr:      [find('Chill', 'Rear_Right')],
@@ -96,16 +102,46 @@ return function (host, M, U) {
       full:    []
     };
     ORDER.forEach(function (n) { make(n, P[n]); });
+    buildFull();
     ['rl','rr','fl','fr','head','face','eyeL','eyeR'].forEach(function (n) { showAll(L[n]); });
     ['lids','earL','earR','tail','body'].forEach(function (n) { show(L[n], 0); });
   }
 
-  function setFull(frames) {
+  function buildFull() {
     var f = L.full;
-    f.el.innerHTML = '';
-    f.imgs = imgs(f.el, frames || []);
-    f.cur = -1;
-    host.classList.toggle('pants-full', !!frames);
+    f.fx = document.createElement('div');
+    f.fx.className = 'fx';
+    f.el.appendChild(f.fx);
+    f.sets = {};
+    Object.keys(SETS).forEach(function (k) {
+      f.sets[k] = { imgs: imgs(f.fx, M[SETS[k]]), cur: -1 };
+    });
+    setX(0);
+  }
+
+  function useFull(name) {
+    var f = L.full;
+    Object.keys(f.sets).forEach(function (k) { show(f.sets[k], -1); });
+    host.classList.toggle('pants-full', !!name);
+    return name ? f.sets[name] : null;
+  }
+
+  function setX(px) {
+    L.full.fx.style.transform = 'translateX(' + px / CANVAS * 100 + '%)';
+    L.full.el.style.clipPath = 62 + px < DOOR_CLIP
+      ? 'inset(0 0 0 ' + DOOR_CLIP / CANVAS * 100 + '%)' : 'none';
+  }
+
+  function tween(ms, fn) {
+    return new Promise(function (res) {
+      var t0 = performance.now();
+      (function step(now) {
+        if (!alive) return res();
+        var e = now - t0;
+        fn(Math.min(e / ms, 1), e);
+        e < ms ? requestAnimationFrame(step) : res();
+      }(t0));
+    });
   }
 
   function loop(fn, a, b) {
@@ -136,19 +172,34 @@ return function (host, M, U) {
   }
 
   function enter() {
-    var c = L.cushion;
-    var dep = M['Accessories/Cushion_Depress'];
-    var lay = M['Transition/Lay_Down'];
-    return play(c, there(c), 60).then(function () {
-      setFull(lay);
-      var cl = { imgs: imgs(c.el, dep), cur: -1 };
-      return Promise.all([
-        play(L.full, there(L.full), 80),
-        play(cl, there(cl), 100)
-      ]);
+    var door = L.door, cush = L.cushion, press = L.press;
+    var pressed = false;
+    return play(door, there(door), 35).then(function () {
+      return play(cush, there(cush), 60);
     }).then(function () {
-      setFull(null);
+      var w = useFull('walk');
+      setX(START_X);
+      return tween(WALK_MS, function (t, e) {
+        var x = START_X * (1 - t);
+        setX(x);
+        show(w, Math.floor(e / WALK_FRAME_MS) % w.imgs.length);
+        if (!pressed && x >= PAW_X) { pressed = true; play(press, there(press), 100); }
+      });
+    }).then(function () {
+      var st = useFull('stop');
+      return play(st, there(st), 90);
+    }).then(function () {
+      var si = useFull('sit');
+      return play(si, there(si), 90);
+    }).then(function () {
+      var ly = useFull('lay');
+      return play(ly, there(ly), 80);
+    }).then(function () {
+      useFull(null);
       idle();
+      return play(door, there(door).reverse(), 35);
+    }).then(function () {
+      show(door, -1);
     });
   }
 
