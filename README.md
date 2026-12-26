@@ -38,7 +38,7 @@ The extension generates both a `userChrome.css` (jungle gym skeleton) and a `use
 src/
   popup/          wizard UI (edition select → generate → install steps)
   sidepanel/      "home" panel — used by Deluxe, placeholder in Simple
-  pants/          inject.js + pants.css (deluxe JS layer scaffolding)
+  deluxe/         engine.js (layered frame player, shared by sidepanel + userChrome.js)
   background/ content/   extension scripts
   templates/      userChrome-{navbar,sidebar}.css, userChrome-deluxe.{css,js}
 assets/
@@ -60,10 +60,9 @@ docs/             browser requirement notes
 - `::after` → EAR layer (pseudo-random L/R twitches seeded for reproducibility)
 - `background-position` carries all layout — no extra DOM elements injected
 
-### pants.css / inject.js (Deluxe scaffold)
-- 8-layer DOM: `#pants` zero-size fixed anchor > `.pants-{part}` zero-size absolute anchors > `::before` image layers
-- All parts share origin `(0,0)` — assets were drawn on a shared canvas and naturally overlap
-- JS drives everything: sets `background-image`, `transform`, `opacity` per frame
+### engine.js (Deluxe)
+- Stacked `<img>` layers on a shared 650×650 canvas: cushion, door, rear paws, breathe body, front paws, tail, head, face, eyes, lids, ears, plus a `full` layer for whole-cat transitions
+- `assets/pants/manifest.json` (built by `tools/build-manifest.py`) lists every frame; the popup tokenizes it into base64 URIs when generating `userChrome.js`
 
 ---
 

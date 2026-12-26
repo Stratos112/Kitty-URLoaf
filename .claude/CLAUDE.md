@@ -19,7 +19,8 @@ Firefox extension. Animated cat in the browser chrome. Two editions:
 - `tools/generate-css.py` — builds CSS templates (Simple edition)
 - `src/popup/popup.html` + `src/popup/popup.js` — install wizard
 - `src/sidepanel/sidepanel.html` + `src/sidepanel/sidepanel.js` — deluxe home panel (also testing scaffold)
-- `src/pants/inject.js` + `src/pants/pants.css` — deluxe DOM scaffold (8-layer cat structure)
+- `src/deluxe/engine.js` — deluxe layer/frame engine (shared by sidepanel + userChrome.js template)
+- `tools/build-manifest.py`, `tools/downscale.py` — asset pipeline (frames → `assets/pants/manifest.json`)
 - `manifest.json` — base manifest, Firefox only (gecko)
 
 ### Key constants (generate-css.py)
@@ -41,19 +42,17 @@ Three background-image layers on two pseudo-elements:
 - `::before` → HEAD layer: `background-image` set statically + `pants-head-loop` animation (23s)
 - `::after` → EAR layer: `background-image` set statically + `pants-ear-random` animation (90s)
 - Plus `pants-ear-y-loop` on element for ear drop during sleep, `pants-head-warmup` at 7s (hidden)
-- Placeholder token format: `PANTS_URI:Anim/tail-flick.apng` (relative to `assets/pants/`)
+- Placeholder token format: `PANTS_URI:Chill/Tail/tail_flick_00.png` (relative to `assets/pants/`)
 
 ### CSS template output
 - `src/templates/userChrome-navbar.css` — nav bar variant (~25KB template)
 - `src/templates/userChrome-sidebar.css` — sidebar variant (~25KB template)
 - At generate time popup.js fetches all 51 assets, base64-encodes, replaces tokens → ~70-80MB self-contained file
 
-### pants.css layer system (Deluxe)
-- `#pants` — zero-size `position: fixed` master anchor
-- `.pants-{part}` — zero-size `position: absolute` anchors, all at `(0,0)`, z-indexed 1–8
-- `::before` on each — actual image layer, `width/height: var(--pants-w/h)`
-- Parts: paw-bl(1), paw-fl(2), body(3), paw-br(4), paw-fr(5), tail(6), head(7), eyes(8)
-- All assets share a common canvas origin — JS sets `background-image` per frame
+### Deluxe layer system (src/deluxe/engine.js)
+- Stacked `<img>` layers, shared 650×650 canvas, z-order: cushion, door, rear-L, rear-R, body(breathe), front-L, front-R, tail, head, face, eyes, lids, ears, full
+- `full` = whole-cat transition frames (Lay_Down, Sit, Walk), hides the chill layers
+- Frames listed in `assets/pants/manifest.json`; token format `PANTS_URI:Chill/Tail/tail_flick_00.png`
 
 ### Popup wizard pages
 0. Edition select (keep it simple / deluxe kitty cards + location toggle inside simple card)

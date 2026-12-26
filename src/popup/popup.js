@@ -198,8 +198,16 @@ async function downloadJS() {
   const left = cssLocation === 'nav' ? 31  : -60;
   const loc  = cssLocation === 'nav' ? 'nav' : 'sidebar';
 
-  let raw = await fetch('../templates/userChrome-deluxe.js').then(r => r.text());
-  raw = raw.replace('PANTS_TOP_PX', top).replace('PANTS_LEFT_PX', left).replace('PANTS_LOC', loc);
+  const [tpl, engine, manifest] = await Promise.all([
+    fetch('../templates/userChrome-deluxe.js').then(r => r.text()),
+    fetch('../deluxe/engine.js').then(r => r.text()),
+    fetch('../../assets/pants/manifest.json').then(r => r.json()),
+  ]);
+  const tokenized = JSON.stringify(manifest, (k, v) => typeof v === 'string' ? 'PANTS_URI:' + v : v);
+  const raw = tpl
+    .replace('PANTS_TOP_PX', top).replace('PANTS_LEFT_PX', left).replace('PANTS_LOC', loc)
+    .replace('/*PANTS_ENGINE*/', () => engine)
+    .replace('PANTS_MANIFEST', () => tokenized);
   const bgColor = await getThemeBackground();
   const jsBlob = new Blob([await generate(raw, bgColor)], { type: 'application/javascript' });
   const a = Object.assign(document.createElement('a'), {

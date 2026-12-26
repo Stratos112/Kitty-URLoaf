@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Sync a Google Drive folder → local directory, replacing all files.
-After sync, runs crop-pants.sh + generate-anims.sh automatically.
+After sync, runs downscale.py + build-manifest.py automatically.
 
 First-time setup:
   1. console.cloud.google.com → new project → enable "Google Drive API"
@@ -11,7 +11,7 @@ First-time setup:
 
 Usage:
   python3 tools/pull-drive.py
-  python3 tools/pull-drive.py --no-rebuild   (skip crop+anim rebuild)
+  python3 tools/pull-drive.py --no-rebuild   (skip downscale+manifest rebuild)
 """
 
 import io
@@ -111,9 +111,9 @@ def main():
     sync_folder(service, DRIVE_FOLDER_ID, LOCAL_ROOT)
 
     if rebuild:
-        print("\nRunning crop + anim rebuild...")
-        subprocess.run(["bash", str(HERE / "crop-pants.sh")],  check=True)
-        subprocess.run(["bash", str(HERE / "generate-anims.sh")], check=True)
+        print("\nRunning downscale + manifest rebuild...")
+        subprocess.run([sys.executable, str(HERE / "downscale.py")], check=True)
+        subprocess.run([sys.executable, str(HERE / "build-manifest.py")], check=True)
 
     print("\ndone.")
 
