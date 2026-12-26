@@ -5,7 +5,7 @@ var CSS =
   '.pants-host{position:relative;aspect-ratio:1/1}' +
   '.pl{position:absolute;inset:0;pointer-events:none}' +
   '.pl img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}' +
-  '.pants-full .pc{visibility:hidden}' +
+  '.pants-full .pc{display:none}' +
   '.pl .fx{position:absolute;inset:0}';
 
 var START_X = -510, PAW_X = -310, DOOR_CLIP = 60, CANVAS = 650;
@@ -103,6 +103,7 @@ return function (host, M, U) {
     };
     ORDER.forEach(function (n) { make(n, P[n]); });
     buildFull();
+    host.classList.add('pants-full');
     ['rl','rr','fl','fr','head','face','eyeL','eyeR'].forEach(function (n) { showAll(L[n]); });
     ['lids','earL','earR','tail','body'].forEach(function (n) { show(L[n], 0); });
   }
