@@ -104,11 +104,11 @@
   background-position: top left;
 }
 
-.pants-paw-bl::before { background-image: url('../../static/Pants/Limbs/left_back_paw.png');   }
-.pants-paw-fl::before { background-image: url('../../static/Pants/Limbs/left_front_paw.png');  }
-.pants-body::before   { background-image: url('../../static/Pants/Body/body_basic.png');        }
-.pants-paw-br::before { background-image: url('../../static/Pants/Limbs/right_back_paw.png');  }
-.pants-paw-fr::before { background-image: url('../../static/Pants/Limbs/right_front_paw.png'); }
-.pants-tail::before   { background-image: url('../../static/Pants/Limbs/flick_00(base).png');        }
-.pants-head::before   { background-image: url('../../static/Pants/Head/head_bas8c.png');        }
-.pants-eyes::before   { background-image: url('../../static/Pants/Head/Eyes/eyes_open.png');    }
+.pants-paw-bl::before { background-image: url('../../assets/pants/Limbs/left_back_paw.png');   }
+.pants-paw-fl::before { background-image: url('../../assets/pants/Limbs/left_front_paw.png');  }
+.pants-body::before   { background-image: url('../../assets/pants/Body/body_basic.png');        }
+.pants-paw-br::before { background-image: url('../../assets/pants/Limbs/right_back_paw.png');  }
+.pants-paw-fr::before { background-image: url('../../assets/pants/Limbs/right_front_paw.png'); }
+.pants-tail::before   { background-image: url('../../assets/pants/Limbs/flick_00(base).png');        }
+.pants-head::before   { background-image: url('../../assets/pants/Head/head_bas8c.png');        }
+.pants-eyes::before   { background-image: url('../../assets/pants/Head/Eyes/eyes_open.png');    }

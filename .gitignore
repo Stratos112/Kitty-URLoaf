@@ -1,5 +1,4 @@
-.claude/credentials.json
-.claude/token.json
-.claude/token-push.json
-.claude/push-drive.py
-.claude/__pycache__/
+tools/credentials.json
+tools/token.json
+tools/token-push.json
+__pycache__/

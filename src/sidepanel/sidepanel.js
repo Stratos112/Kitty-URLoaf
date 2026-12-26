@@ -1,4 +1,4 @@
-const BASE        = '../../static/Pants/';
+const BASE        = '../../assets/pants/';
 const stage       = document.getElementById('stage');
 const debugBtn    = document.getElementById('debugBtn');
 const pants       = document.getElementById('pants');

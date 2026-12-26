@@ -16,7 +16,7 @@ Firefox extension. Animated cat in the browser chrome. Two editions:
 - **Deluxe** — driven by `userChrome.js`. Full JS state machine, entrance/exit/walk animations, cursor-following eyes, reactive behaviour, location hopping. Sidebar panel is the cat's "home" in deluxe mode.
 
 ### Active files (always safe to read fully)
-- `.claude/generate-css.py` — builds CSS templates (Simple edition)
+- `tools/generate-css.py` — builds CSS templates (Simple edition)
 - `src/popup/popup.html` + `src/popup/popup.js` — install wizard
 - `src/sidepanel/sidepanel.html` + `src/sidepanel/sidepanel.js` — deluxe home panel (also testing scaffold)
 - `src/pants/inject.js` + `src/pants/pants.css` — deluxe DOM scaffold (8-layer cat structure)
@@ -41,11 +41,11 @@ Three background-image layers on two pseudo-elements:
 - `::before` → HEAD layer: `background-image` set statically + `pants-head-loop` animation (23s)
 - `::after` → EAR layer: `background-image` set statically + `pants-ear-random` animation (90s)
 - Plus `pants-ear-y-loop` on element for ear drop during sleep, `pants-head-warmup` at 7s (hidden)
-- Placeholder token format: `PANTS_URI:Anim/tail-flick.apng` (relative to `static/Pants/`)
+- Placeholder token format: `PANTS_URI:Anim/tail-flick.apng` (relative to `assets/pants/`)
 
 ### CSS template output
-- `static/userChrome-navbar.css` — nav bar variant (~25KB template)
-- `static/userChrome-sidebar.css` — sidebar variant (~25KB template)
+- `src/templates/userChrome-navbar.css` — nav bar variant (~25KB template)
+- `src/templates/userChrome-sidebar.css` — sidebar variant (~25KB template)
 - At generate time popup.js fetches all 51 assets, base64-encodes, replaces tokens → ~70-80MB self-contained file
 
 ### pants.css layer system (Deluxe)
@@ -67,7 +67,7 @@ The sidebar panel (`src/sidepanel/`) is the cat's home in Deluxe mode. Rich HTML
 ### Deluxe implementation phases
 
 **Phase 1 — foundation (no new assets)**
-1. Jungle gym CSS + JS boot: `static/userChrome-deluxe.js` template (CSS inlined as string). Popup generates `userChrome.js`. State machine boots, sets idle assets via `--pants-img` custom props.
+1. Jungle gym CSS + JS boot: `src/templates/userChrome-deluxe.js` template (CSS inlined as string). Popup generates `userChrome.js`. State machine boots, sets idle assets via `--pants-img` custom props.
 2. Sidebar home placeholder: Simple sidepanel shows "deluxe only" card; Deluxe sidepanel is the interactive hub (HTML layered divs, same 8-part system).
 
 **Phase 2 — movement (assets exist)**

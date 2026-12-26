@@ -39,15 +39,13 @@ src/
   popup/          wizard UI (edition select → generate → install steps)
   sidepanel/      "home" panel — used by Deluxe, placeholder in Simple
   pants/          inject.js + pants.css (deluxe JS layer scaffolding)
-static/
-  Pants/          all image assets (APNGs + PNGs, shared between both editions)
-  icons/
-  userChrome-navbar.css    simple template (nav bar variant)
-  userChrome-sidebar.css   simple template (sidebar variant)
-.claude/
-  generate-css.py   builds the CSS templates (placeholder tokens, no base64)
-  generate-anims.py
-  pull-drive.py
+  background/ content/   extension scripts
+  templates/      userChrome-{navbar,sidebar}.css, userChrome-deluxe.{css,js}
+assets/
+  pants/          all cat art (drop new assets here)
+  icons/          extension icons + popup option images
+tools/            generate-css/anims, crop, Drive sync (credentials gitignored)
+docs/             browser requirement notes
 ```
 
 ### Generate flow (Simple)

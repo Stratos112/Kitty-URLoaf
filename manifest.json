@@ -10,24 +10,24 @@
     }
   },
   "icons": {
-    "16": "static/icons/icon-16.png",
-    "48": "static/icons/icon-48.png",
-    "128": "static/icons/icon-128.png"
+    "16": "assets/icons/icon-16.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
   },
   "browser_action": {
     "default_popup": "src/popup/popup.html",
     "default_icon": {
-      "16": "static/icons/icon-16.png",
-      "48": "static/icons/icon-48.png",
-      "128": "static/icons/icon-128.png"
+      "16": "assets/icons/icon-16.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
     }
   },
   "sidebar_action": {
     "default_panel": "src/sidepanel/sidepanel.html",
     "default_icon": {
-      "16": "static/icons/icon-16.png",
-      "48": "static/icons/icon-48.png",
-      "128": "static/icons/icon-128.png"
+      "16": "assets/icons/icon-16.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
     },
     "default_title": "Pants"
   },

@@ -40,8 +40,8 @@ cards.deluxe.addEventListener('click', () => selectEdition('deluxe'));
 let cssLocation = 'sidebar';
 const locPreview = document.getElementById('locPreview');
 const LOC_IMGS = {
-  sidebar: "url('../../static/icons/sidebaroption.png')",
-  nav:     "url('../../static/icons/urlbaroption.png')",
+  sidebar: "url('../../assets/icons/sidebaroption.png')",
+  nav:     "url('../../assets/icons/urlbaroption.png')",
 };
 function setLocPreview(loc) {
   locPreview.style.backgroundImage = LOC_IMGS[loc] ?? LOC_IMGS.sidebar;
@@ -183,7 +183,7 @@ async function generate(css, bgColor) {
   const uris   = {};
   await Promise.all(tokens.map(async token => {
     const mime = token.endsWith('.apng') ? 'image/apng' : 'image/png';
-    const buf  = await fetch(chrome.runtime.getURL(`static/Pants/${token}`)).then(r => r.arrayBuffer());
+    const buf  = await fetch(chrome.runtime.getURL(`assets/pants/${token}`)).then(r => r.arrayBuffer());
     const bytes = new Uint8Array(buf);
     let binary = '';
     for (let i = 0; i < bytes.length; i += 0x8000)
@@ -198,7 +198,7 @@ async function downloadJS() {
   const left = cssLocation === 'nav' ? 31  : -60;
   const loc  = cssLocation === 'nav' ? 'nav' : 'sidebar';
 
-  let raw = await fetch('../../static/userChrome-deluxe.js').then(r => r.text());
+  let raw = await fetch('../templates/userChrome-deluxe.js').then(r => r.text());
   raw = raw.replace('PANTS_TOP_PX', top).replace('PANTS_LEFT_PX', left).replace('PANTS_LOC', loc);
   const bgColor = await getThemeBackground();
   const jsBlob = new Blob([await generate(raw, bgColor)], { type: 'application/javascript' });
@@ -209,7 +209,7 @@ async function downloadJS() {
   a.click();
   URL.revokeObjectURL(a.href);
 
-  const cssRaw  = await fetch('../../static/userChrome-deluxe.css').then(r => r.text());
+  const cssRaw  = await fetch('../templates/userChrome-deluxe.css').then(r => r.text());
   const cssBlob = new Blob([cssRaw], { type: 'text/css' });
   const b = Object.assign(document.createElement('a'), {
     href: URL.createObjectURL(cssBlob),
@@ -221,7 +221,7 @@ async function downloadJS() {
 
 async function downloadCSS() {
   const file    = cssLocation === 'nav' ? 'userChrome-navbar.css' : 'userChrome-sidebar.css';
-  const raw     = await fetch(`../../static/${file}`).then(r => r.text());
+  const raw     = await fetch(`../templates/${file}`).then(r => r.text());
   const bgColor = await getThemeBackground();
   const blob    = new Blob([await generate(raw, bgColor)], { type: 'text/css' });
   const a = Object.assign(document.createElement('a'), {
