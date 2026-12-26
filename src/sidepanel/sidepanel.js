@@ -141,7 +141,7 @@ function playFrames(el, paths, ms, gen, onDone) {
   requestAnimationFrame(step);
 }
 
-const SLEEP_PCT = 95 / 530 * 100;
+const SLEEP_PCT = 95 / 530 * 100 - 15;
 
 // ── idle cycle ───────────────────────────────────────────────────────────────
 
