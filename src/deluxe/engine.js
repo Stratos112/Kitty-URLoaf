@@ -13,11 +13,11 @@ var CAT_S = 1.15, PX = 400, DOOR_CLIP = 60, CANVAS = 650;
 var sx = function (x) { return PX + CAT_S * (x - PX); };
 var START_X = PX + (DOOR_CLIP - 4 - PX) / CAT_S - 563;
 var PAW_X = PX + (210 - PX) / CAT_S - 520;
-var SLOW = 1.5;
+var SLOW = 1.25;
 var WALK_MS = 5000, WALK_FRAME_MS = 90;
 var SETS = { walk: 'Walk/Loop', stop: 'Transition/Stop', sit: 'Transition/Sit', lay: 'Transition/Lay_Down' };
 
-var ORDER = ['cushion','press','door','rl','rr','body','fl','fr','tail','head','face','eyeL','eyeR','lids','earL','earR','full'];
+var ORDER = ['cushion','press','door','rl','fl','body','rr','fr','tail','head','face','eyeL','eyeR','lids','earL','earR','full'];
 var CHILL = ['rl','rr','body','fl','fr','tail','head','face','eyeL','eyeR','lids','earL','earR'];
 var EYE = ['iris','pupil','shine','lash'];
 
