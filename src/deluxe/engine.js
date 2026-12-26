@@ -13,7 +13,8 @@ var CAT_S = 1.15, PX = 400, DOOR_CLIP = 60, CANVAS = 650;
 var sx = function (x) { return PX + CAT_S * (x - PX); };
 var START_X = PX + (DOOR_CLIP - 4 - PX) / CAT_S - 563;
 var PAW_X = PX + (210 - PX) / CAT_S - 520;
-var SLOW = 1.25;
+var SLOW = 1.04;
+var PRESS_T = 1 - PAW_X / START_X + 0.1;
 var WALK_MS = 5000, WALK_FRAME_MS = 90;
 var SETS = { walk: 'Walk/Loop', stop: 'Transition/Stop', sit: 'Transition/Sit', lay: 'Transition/Lay_Down' };
 
@@ -179,7 +180,7 @@ return function (host, M, U) {
     }(0));
 
     loop(function () {
-      return play(L.tail, there(L.tail), 110).then(function () { show(L.tail, 0); });
+      return play(L.tail, andBack(L.tail), 110).then(function () { show(L.tail, 0); });
     }, 4000, 12000);
 
     function eyesOn(on) {
@@ -209,7 +210,7 @@ return function (host, M, U) {
         var x = START_X * (1 - t);
         setX(x);
         show(w, Math.floor(e / (WALK_FRAME_MS * SLOW)) % w.imgs.length);
-        if (!pressed && x >= PAW_X) { pressed = true; play(press, there(press), 140); }
+        if (!pressed && t >= PRESS_T) { pressed = true; play(press, there(press), 140); }
       });
     }).then(function () {
       var st = useFull('stop');
