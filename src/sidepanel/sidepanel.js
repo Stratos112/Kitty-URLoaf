@@ -21,9 +21,5 @@ function run(M) {
 debugBtn.addEventListener('click', start);
 
 chrome.storage.local.get({ edition: 'simple' }, ({ edition }) => {
-  if (edition !== 'deluxe') {
-    document.getElementById('simple-notice').hidden = false;
-    return;
-  }
-  start();
+  if (edition === 'deluxe') start();
 });

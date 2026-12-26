@@ -26,19 +26,9 @@
     }
     body { display: flex; flex-direction: column; align-items: flex-start; }
 
-    /* ── simple placeholder ──────────────────────────────────── */
-    #simple-notice {
-      width: 100%; flex: 1; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center; gap: 10px; padding: 24px;
-    }
-    #simple-notice .icon  { font-size: 40px; }
-    #simple-notice .title { font-size: 14px; font-weight: 700; }
-    #simple-notice .sub   { font-size: 11px; color: var(--muted); line-height: 1.7; }
-
     /* ── debug button ────────────────────────────────────────── */
     #debugBtn {
-      position: fixed; top: 10px; right: 10px;
+      position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
       background: transparent;
       border: 1px solid var(--muted);
       color: var(--muted);
@@ -61,13 +51,7 @@
 </head>
 <body>
 
-<div id="simple-notice" hidden>
-  <div class="icon">🐾</div>
-  <p class="title">deluxe only</p>
-  <p class="sub">kitty's home panel is a deluxe feature.<br>reinstall with deluxe edition to unlock.</p>
-</div>
-
-<button id="debugBtn" hidden>↩ replay</button>
+<button id="debugBtn" hidden>replay</button>
 
 <div id="stage" hidden><div id="pants"></div></div>
 
