@@ -76,9 +76,33 @@ return function (host, M, U) {
     l.imgs.forEach(function (i) { i.style.visibility = 'visible'; });
   }
 
-  function play(l, seq, ms) {
+  function fade(l, n, ms) {
+    var prev = l.imgs[l.cur], nx = l.imgs[n];
+    if (!nx) return show(l, n);
+    if (n === l.cur) return;
+    if (prev) prev.style.zIndex = 1;
+    nx.style.transition = 'none';
+    nx.style.opacity = 0;
+    nx.style.zIndex = 2;
+    nx.style.visibility = 'visible';
+    void nx.offsetWidth;
+    nx.style.transition = 'opacity ' + ms + 'ms linear';
+    nx.style.opacity = 1;
+    l.cur = n;
+    if (prev && prev !== nx) setTimeout(function () {
+      if (l.imgs[l.cur] !== prev) prev.style.visibility = 'hidden';
+    }, ms);
+  }
+
+  function play(l, seq, ms, o) {
+    o = o || {};
+    var d = o.raw ? ms : ms * SLOW;
     return seq.reduce(function (p, n) {
-      return p.then(function () { if (!alive) return; show(l, n); return paint().then(function () { return wait(ms); }); });
+      return p.then(function () {
+        if (!alive) return;
+        o.fade ? fade(l, n, d) : show(l, n);
+        return paint().then(function () { return new Promise(function (r) { setTimeout(r, d); }); });
+      });
     }, Promise.resolve());
   }
 
@@ -175,8 +199,9 @@ return function (host, M, U) {
     var n = L.body.imgs.length, seq = range(0, n - 1).concat(range(n - 2, 1));
     (function breathe(i) {
       if (!alive) return;
-      show(L.body, seq[i % seq.length]);
-      setTimeout(function () { breathe(i + 1); }, 700 * SLOW);
+      var d = 380 * SLOW;
+      fade(L.body, seq[i % seq.length], d);
+      setTimeout(function () { breathe(i + 1); }, d);
     }(0));
 
     loop(function () {
@@ -201,8 +226,8 @@ return function (host, M, U) {
     var door = L.door, cush = L.cushion, press = L.press;
     var pressed = false;
     return Promise.all(pending).then(function () {
-      return play(door, there(door), 70).then(function () {
-      return play(cush, there(cush), 100);
+      return play(door, there(door), 40).then(function () {
+      return play(cush, there(cush), 60);
     }).then(function () {
       var w = useFull('walk');
       setX(START_X);
@@ -210,21 +235,21 @@ return function (host, M, U) {
         var x = START_X * (1 - t);
         setX(x);
         show(w, Math.floor(e / (WALK_FRAME_MS * SLOW)) % w.imgs.length);
-        if (!pressed && t >= PRESS_T) { pressed = true; play(press, there(press), 140); }
+        if (!pressed && t >= PRESS_T) { pressed = true; play(press, there(press), 220, { raw: true, fade: true }); }
       });
     }).then(function () {
       var st = useFull('stop');
-      return play(st, there(st), 130);
+      return play(st, there(st), 130, { fade: true });
     }).then(function () {
       var si = useFull('sit');
-      return play(si, there(si), 130);
+      return play(si, there(si), 130, { fade: true });
     }).then(function () {
       var ly = useFull('lay');
-      return play(ly, there(ly), 130);
+      return play(ly, there(ly), 130, { fade: true });
     }).then(function () {
       useFull(null);
       idle();
-      return play(door, there(door).reverse(), 70);
+      return play(door, there(door).reverse(), 40);
     }).then(function () {
       show(door, -1);
     });
