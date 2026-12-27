@@ -13,9 +13,9 @@ var CAT_S = 1.15, PX = 400, DOOR_CLIP = 60, CANVAS = 650;
 var sx = function (x) { return PX + CAT_S * (x - PX); };
 var START_X = PX + (DOOR_CLIP - 4 - PX) / CAT_S - 563;
 var PAW_X = PX + (210 - PX) / CAT_S - 520;
-var SLOW = 1.04;
-var PRESS_T = 1 - PAW_X / START_X + 0.1;
-var WALK_MS = 5000, WALK_FRAME_MS = 90;
+var SLOW = 0.86;
+var PRESS_T = 1 - PAW_X / START_X + 0.2;
+var WALK_MS = 5500, WALK_FRAME_MS = 90;
 var SETS = { walk: 'Walk/Loop', stop: 'Transition/Stop', sit: 'Transition/Sit', lay: 'Transition/Lay_Down' };
 
 var ORDER = ['cushion','press','door','rl','fl','body','rr','fr','tail','head','face','eyeL','eyeR','lids','earL','earR','full'];
