@@ -76,31 +76,13 @@ return function (host, M, U) {
     l.imgs.forEach(function (i) { i.style.visibility = 'visible'; });
   }
 
-  function fade(l, n, ms) {
-    var prev = l.imgs[l.cur], nx = l.imgs[n];
-    if (!nx) return show(l, n);
-    if (n === l.cur) return;
-    if (prev) prev.style.zIndex = 1;
-    nx.style.transition = 'none';
-    nx.style.opacity = 0;
-    nx.style.zIndex = 2;
-    nx.style.visibility = 'visible';
-    void nx.offsetWidth;
-    nx.style.transition = 'opacity ' + ms + 'ms linear';
-    nx.style.opacity = 1;
-    l.cur = n;
-    if (prev && prev !== nx) setTimeout(function () {
-      if (l.imgs[l.cur] !== prev) prev.style.visibility = 'hidden';
-    }, ms);
-  }
-
   function play(l, seq, ms, o) {
     o = o || {};
     var d = o.raw ? ms : ms * SLOW;
     return seq.reduce(function (p, n) {
       return p.then(function () {
         if (!alive) return;
-        o.fade ? fade(l, n, d) : show(l, n);
+        show(l, n);
         return paint().then(function () { return new Promise(function (r) { setTimeout(r, d); }); });
       });
     }, Promise.resolve());
@@ -200,7 +182,7 @@ return function (host, M, U) {
     (function breathe(i) {
       if (!alive) return;
       var d = 380 * SLOW;
-      fade(L.body, seq[i % seq.length], d);
+      show(L.body, seq[i % seq.length]);
       setTimeout(function () { breathe(i + 1); }, d);
     }(0));
 
@@ -235,17 +217,17 @@ return function (host, M, U) {
         var x = START_X * (1 - t);
         setX(x);
         show(w, Math.floor(e / (WALK_FRAME_MS * SLOW)) % w.imgs.length);
-        if (!pressed && t >= PRESS_T) { pressed = true; play(press, there(press), 220, { raw: true, fade: true }); }
+        if (!pressed && t >= PRESS_T) { pressed = true; play(press, there(press), 220, { raw: true }); }
       });
     }).then(function () {
       var st = useFull('stop');
-      return play(st, there(st), 130, { fade: true });
+      return play(st, there(st), 130);
     }).then(function () {
       var si = useFull('sit');
-      return play(si, there(si), 130, { fade: true });
+      return play(si, there(si), 130);
     }).then(function () {
       var ly = useFull('lay');
-      return play(ly, there(ly), 130, { fade: true });
+      return play(ly, there(ly), 130);
     }).then(function () {
       useFull(null);
       idle();
